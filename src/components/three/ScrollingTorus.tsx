@@ -1,24 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { MathUtils } from 'three';
-import type { Mesh } from 'three';
-
-// Piecewise keyframe interpolation with smoothstep easing
-function interpolateKeyframes(t: number, keyframes: [number, number][]): number {
-  if (t <= keyframes[0][0]) return keyframes[0][1];
-  if (t >= keyframes[keyframes.length - 1][0]) return keyframes[keyframes.length - 1][1];
-
-  for (let i = 0; i < keyframes.length - 1; i++) {
-    const [t0, v0] = keyframes[i];
-    const [t1, v1] = keyframes[i + 1];
-    if (t >= t0 && t <= t1) {
-      const localT = (t - t0) / (t1 - t0);
-      const smoothT = localT * localT * (3 - 2 * localT);
-      return v0 + (v1 - v0) * smoothT;
-    }
-  }
-  return keyframes[keyframes.length - 1][1];
-}
+import type { Mesh, MeshPhysicalMaterial } from 'three';
+import { interpolateKeyframes } from '@/lib/three-utils';
 
 export function ScrollingTorus() {
   const meshRef = useRef<Mesh>(null);
@@ -38,6 +22,18 @@ export function ScrollingTorus() {
   useFrame((state, delta) => {
     if (!meshRef.current) return;
     const mesh = meshRef.current;
+
+    // Hero-aware visibility: hide torus during hero section, fade in after
+    const heroProgress = Math.min(Math.max(window.scrollY / window.innerHeight, 0), 1);
+    if (heroProgress < 0.8) {
+      mesh.visible = false;
+      return;
+    }
+    mesh.visible = true;
+    const torusOpacity = Math.min((heroProgress - 0.8) / 0.2, 1);
+    const mat = mesh.material as MeshPhysicalMaterial;
+    mat.transparent = torusOpacity < 1;
+    mat.opacity = torusOpacity;
 
     // Smooth the scroll value
     smoothScrollRef.current = MathUtils.lerp(

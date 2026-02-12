@@ -2,7 +2,8 @@ import { TorusScene } from '@/components/three/TorusScene';
 import { ScrollGradientBackground } from '@/components/layout/ScrollGradientBackground';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
-import { Hero } from '@/components/sections/Hero';
+import { HeroNew } from '@/components/sections/HeroNew';
+import { HeroScene } from '@/components/three/HeroScene';
 import { WhatWeDo } from '@/components/sections/WhatWeDo';
 import { WhatWeBuild } from '@/components/sections/WhatWeBuild';
 import { WhoWeAre } from '@/components/sections/WhoWeAre';
@@ -19,15 +20,18 @@ function App() {
       {/* Scroll-reactive gradient background (z: -1) */}
       <ScrollGradientBackground />
 
-      {/* 3D Torus Scene (fixed, z: 0) */}
+      {/* 3D Torus Scene (fixed, z: 0, hidden during hero) */}
       <TorusScene />
+
+      {/* 3D Hero Scene (fixed, z: 2, fades out after hero) */}
+      <HeroScene />
 
       {/* Navigation */}
       <Navbar />
 
       {/* Main Content */}
       <main className="relative z-10">
-        <Hero />
+        <HeroNew />
         <WhatWeDo />
         <WhatWeBuild />
         <WhoWeAre />
