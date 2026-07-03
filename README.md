@@ -1,10 +1,4 @@
-# RM Agency Website (NovaMind AI)
 
-A modern, high-end agency website for an AI automation SaaS company. Features a 3D metallic torus knot animation, scroll-reactive gradient background, film grain texture, and parallax section movement.
-
-**Live Preview:** Run locally with the instructions below.
-
----
 
 ## Tech Stack
 
